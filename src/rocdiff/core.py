@@ -16,6 +16,7 @@ from typing import Any, BinaryIO, Iterable
 from urllib.parse import urlsplit
 
 METADATA_NAMES = ("ro-crate-metadata.json", "ro-crate-metadata.jsonld")
+REPORT_SCHEMA_VERSION = 1
 SNAPSHOT_FORMAT_VERSION = 1
 _ORDERED_REFERENCE_FIELDS = {"hasPart", "hasMember", "itemListElement"}
 _UNORDERED_FIELDS = {"@type", "sameAs", "keywords"}
@@ -469,6 +470,7 @@ def compare_crates(old: CrateData, new: CrateData) -> dict[str, Any]:
         change_kind = "none"
 
     return {
+        "schema_version": REPORT_SCHEMA_VERSION,
         "equal": not metadata_changed and not payload_changed,
         "change_kind": change_kind,
         "entities": {
@@ -492,6 +494,7 @@ def make_snapshot(crate: CrateData) -> dict[str, Any]:
     """Create a deterministic golden snapshot for *crate*."""
 
     return {
+        "schema_version": SNAPSHOT_FORMAT_VERSION,
         "format_version": SNAPSHOT_FORMAT_VERSION,
         "tool": "rocdiff",
         "graph": {"entities": crate.graph},
@@ -511,6 +514,10 @@ def crate_from_snapshot(
         raise RocdiffError(
             f"unsupported snapshot format_version: {snapshot.get('format_version')!r}"
         )
+    # Early v1 snapshots only carried format_version.
+    version = snapshot.get("schema_version", SNAPSHOT_FORMAT_VERSION)
+    if type(version) is not int or version != SNAPSHOT_FORMAT_VERSION:
+        raise RocdiffError(f"unsupported snapshot schema_version: {version!r}")
     graph_section = snapshot.get("graph")
     payload = snapshot.get("payload")
     if not isinstance(graph_section, dict) or not isinstance(

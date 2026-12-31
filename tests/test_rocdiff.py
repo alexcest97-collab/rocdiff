@@ -298,7 +298,9 @@ class RocdiffTestCase(unittest.TestCase):
         same = self.write_crate("same")
         result = self.run_cli("compare", str(old), str(same), "--format", "json")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue(json.loads(result.stdout)["equal"])
+        report = json.loads(result.stdout)
+        self.assertTrue(report["equal"])
+        self.assertEqual(report["schema_version"], 1)
 
         metadata = base_metadata()
         metadata["@graph"][1]["name"] = "Changed"
@@ -328,6 +330,43 @@ class RocdiffTestCase(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("No semantic differences", result.stdout)
 
+    def test_documented_snapshot_and_report(self) -> None:
+        examples = ROOT / "examples"
+        golden = examples / "snapshot.json"
+        expected = json.loads((examples / "report.json").read_text(encoding="utf-8"))
+        result = self.run_cli("snapshot", "examples/old")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        snapshot = json.loads(result.stdout)
+        self.assertIs(type(snapshot["schema_version"]), int)
+        self.assertEqual(snapshot, json.loads(golden.read_text(encoding="utf-8")))
+
+        for args in (
+            ("compare", "examples/old", "examples/new"),
+            ("verify", "examples/new", "--snapshot", str(golden)),
+        ):
+            with self.subTest(command=args[0]):
+                result = self.run_cli(*args, "--format", "json")
+                self.assertEqual(result.returncode, 1, result.stderr)
+                report = json.loads(result.stdout)
+                self.assertIs(type(report["schema_version"]), int)
+                self.assertEqual(report, expected)
+
+    def test_snapshot_schema_compatibility(self) -> None:
+        crate = load_crate(self.write_crate("crate"))
+        snapshot = make_snapshot(crate)
+        path = self.root / "snapshot.json"
+        # Older format_version 1 snapshots have no schema_version.
+        snapshot.pop("schema_version", None)
+        path.write_text(json.dumps(snapshot), encoding="utf-8")
+        self.assertTrue(compare_crates(crate, load_snapshot(path))["equal"])
+
+        for version in (2, "1", None, True, 1.0):
+            with self.subTest(version=version):
+                snapshot["schema_version"] = version
+                path.write_text(json.dumps(snapshot), encoding="utf-8")
+                with self.assertRaisesRegex(RocdiffError, "schema_version"):
+                    load_snapshot(path)
+
     def test_cli_verify_no_hash_snapshot(self) -> None:
         crate = self.write_crate("crate")
         snapshot_path = self.root / "golden-no-hash.json"
@@ -335,6 +374,8 @@ class RocdiffTestCase(unittest.TestCase):
             "snapshot", str(crate), "--no-hash", "-o", str(snapshot_path)
         )
         self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(snapshot_path.read_text(encoding="utf-8"))["payload"]
+        self.assertEqual(payload["data/a.csv"], {"size": 2})
         result = self.run_cli(
             "verify", str(crate), "--snapshot", str(snapshot_path), "--no-hash"
         )

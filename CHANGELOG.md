@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- JSON reports and golden snapshots now include `schema_version`. Existing
+  `format_version: 1` snapshots remain readable. See the README for the v1
+  fields, examples and compatibility rules.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added

@@ -1,0 +1,47 @@
+{
+  "diagnostics": {
+    "blank_nodes": [],
+    "missing_declared": [],
+    "orphan_payload": []
+  },
+  "format_version": 1,
+  "graph": {
+    "entities": {
+      "./": {
+        "@id": "./",
+        "@type": "Dataset",
+        "datePublished": "2026-01-01",
+        "hasPart": [
+          {
+            "@id": "data/measurements.csv"
+          }
+        ],
+        "name": "Synthetic banana measurements"
+      },
+      "data/measurements.csv": {
+        "@id": "data/measurements.csv",
+        "@type": "File",
+        "encodingFormat": "text/csv",
+        "name": "Measurements"
+      },
+      "ro-crate-metadata.json": {
+        "@id": "ro-crate-metadata.json",
+        "@type": "CreativeWork",
+        "about": {
+          "@id": "./"
+        },
+        "conformsTo": {
+          "@id": "https://w3id.org/ro/crate/1.1"
+        }
+      }
+    }
+  },
+  "payload": {
+    "data/measurements.csv": {
+      "sha256": "e55d07988069f28ebf3b47470c9c6f8777403251f214511e09cbeffdc3b6dbd1",
+      "size": 41
+    }
+  },
+  "schema_version": 1,
+  "tool": "rocdiff"
+}

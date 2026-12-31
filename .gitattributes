@@ -1,0 +1,2 @@
+# Keep the byte sizes and hashes in the JSON examples reproducible on Windows.
+examples/*/data/measurements.csv text eol=lf
