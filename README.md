@@ -9,6 +9,15 @@
 **Semantic diff and golden snapshots for RO-Crate folders, `.zip` archives,
 and `.eln` archives.**
 
+`rocdiff` is a zero-dependency, offline CLI for comparing generic RO-Crate
+archives. Unlike raw JSON or text diffs, it compares both the normalized
+`@graph` metadata and the SHA-256 payload, flagging metadata-only changes,
+payload-only changes, and silent drift between the two. It is built for
+deterministic CI pipelines and golden-snapshot regression testing (`compare`,
+`snapshot`, `verify`), not for validating specification compliance or fetching
+remote JSON-LD contexts. For a browser-based metadata viewer for `.eln` pull
+requests or format-specific diffs, see [Related tools](#related-tools).
+
 RO-Crate metadata is a JSON-LD graph. When a generator reserializes it, the
 `@graph` order, object key order, formatting, and local path spelling
 (`data/file.csv` versus `./data/file.csv`) can all change even when the crate
