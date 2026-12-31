@@ -143,6 +143,64 @@ so regenerating an unchanged crate produces the same snapshot.
 Treat snapshots as potentially sensitive: metadata may contain names, email
 addresses, identifiers, file names, and hashes of private payload files.
 
+## JSON contracts for CI
+
+`compare --format json` and `verify --format json` write one report object
+on exit 0 or 1. `snapshot` writes a different object. For example:
+
+```console
+rocdiff snapshot examples/old -o golden.json
+rocdiff compare examples/old examples/new --format json
+rocdiff verify examples/new --snapshot golden.json --format json
+```
+
+The first command produces [this snapshot](examples/snapshot.json). The
+other two produce [the same report](examples/report.json) and exit 1:
+the date and CSV contents changed, even though the byte count did not.
+
+Both objects carry an integer `schema_version` (currently `1`). Check it
+before reading the other fields. Reports and snapshots are versioned
+independently of each other and of the package. Within a schema version,
+required fields, types and meanings stay stable. Ignore extra fields and
+do not depend on whitespace or object key order. Removing or renaming a
+field, changing its type or meaning, or extending the set of `change_kind`
+values requires a new version of the affected schema.
+
+### Report v1
+
+| Field | Type and meaning |
+| --- | --- |
+| `equal` | Boolean. True when neither metadata nor payload changed. |
+| `change_kind` | String: `none`, `metadata-only`, `payload-only` or `metadata-and-payload`. |
+| `entities` | Object: `added` and `removed` are arrays of ID strings; `changed` maps ID → field name → field change. |
+| `payload` | Object: `added` and `removed` are arrays of path strings; `modified` maps path → object with `old` and `new` file entries. |
+| `diagnostics` | Object with `old` and `new` diagnostic objects. Warnings alone do not make crates unequal. |
+
+A field change has two booleans, `old_present` and `new_present`. Each
+corresponding `old` or `new` key exists only when its flag is true. Its
+value can be any JSON value, including `null`. For `verify`, the snapshot
+is the old side.
+
+### Snapshot v1
+
+| Field | Type and meaning |
+| --- | --- |
+| `format_version` | Integer `1`, retained for compatibility with older readers. |
+| `tool` | String `"rocdiff"`. |
+| `graph` | Object with `entities`, a map from normalized ID strings to metadata objects including `@id`. |
+| `payload` | Object mapping relative file paths to file entries. |
+| `diagnostics` | Diagnostic object, recomputed from the graph and payload on load. |
+
+`verify` also reads older `format_version: 1` snapshots without
+`schema_version`. An explicitly unsupported snapshot version is an input
+error (exit 2).
+
+In both schemas a **file entry** has an integer `size` in bytes and, when
+hashing is enabled, a `sha256` string of 64 lowercase hex digits. `--no-hash`
+omits the key. Verification uses sizes alone if either side lacks hashes.
+A **diagnostic object** has three arrays of strings: `orphan_payload`
+(paths), `missing_declared` (paths) and `blank_nodes` (IDs).
+
 ## CI example
 
 ```yaml

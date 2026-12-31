@@ -1,0 +1,47 @@
+{
+  "change_kind": "metadata-and-payload",
+  "diagnostics": {
+    "new": {
+      "blank_nodes": [],
+      "missing_declared": [],
+      "orphan_payload": []
+    },
+    "old": {
+      "blank_nodes": [],
+      "missing_declared": [],
+      "orphan_payload": []
+    }
+  },
+  "entities": {
+    "added": [],
+    "changed": {
+      "./": {
+        "datePublished": {
+          "new": "2026-01-02",
+          "new_present": true,
+          "old": "2026-01-01",
+          "old_present": true
+        }
+      }
+    },
+    "removed": []
+  },
+  "equal": false,
+  "payload": {
+    "added": [],
+    "modified": {
+      "data/measurements.csv": {
+        "new": {
+          "sha256": "c3588be89e8b89542eae2c89a6ed728cc707451ceb5783827a6e8bb1893e5b1f",
+          "size": 41
+        },
+        "old": {
+          "sha256": "e55d07988069f28ebf3b47470c9c6f8777403251f214511e09cbeffdc3b6dbd1",
+          "size": 41
+        }
+      }
+    },
+    "removed": []
+  },
+  "schema_version": 1
+}
