@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a focused improvement to rocdiff
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the use case without including private crate contents,
+        personal data, credentials, or unpublished research data. Synthetic
+        examples are welcome.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
