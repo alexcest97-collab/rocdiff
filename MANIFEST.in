@@ -1,0 +1,8 @@
+include CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md LICENSE README.md SECURITY.md
+recursive-include assets *.svg
+recursive-include examples *
+recursive-include tests test_*.py
+global-exclude *.py[cod]
+global-exclude __pycache__
+prune build
+prune dist
