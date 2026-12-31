@@ -28,6 +28,12 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/alexcest97-collab/rocdiff"
+Repository = "https://github.com/alexcest97-collab/rocdiff"
+Issues = "https://github.com/alexcest97-collab/rocdiff/issues"
+Changelog = "https://github.com/alexcest97-collab/rocdiff/blob/main/CHANGELOG.md"
+
 [project.scripts]
 rocdiff = "rocdiff.cli:main"
 
