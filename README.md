@@ -149,7 +149,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install rocdiff
+      - run: python -m pip install git+https://github.com/alexcest97-collab/rocdiff.git
       - run: rocdiff verify build/my-crate --snapshot tests/golden.json
 ```
 
@@ -225,6 +225,25 @@ Try the examples without installing:
 ```console
 PYTHONPATH=src python -m rocdiff compare examples/old examples/new
 ```
+
+## Related tools
+
+rocdiff is a general-purpose, local command-line tool for comparing complete
+RO-Crate folders and archives, including their payload files, and for golden
+snapshot verification in CI.
+
+Related projects solve narrower or format-specific problems:
+
+- [ELN Metadata Diff Viewer](https://achimw.codeberg.page/eln-metadata-diff/)
+  shows RO-Crate metadata differences for `.eln` files changed in a GitHub
+  pull request or GitLab merge request.
+- [DataLab Capsule](https://github.com/DataLab-Platform/DataLab-Capsule)
+  provides semantic diffs for its own `.dlcapsule` profile.
+- [box-cli](https://github.com/souvenance-org/box_cli) diffs Souvenance
+  `.mem` boxes and can export them as RO-Crates.
+
+These projects are independent. Mentioning them here is acknowledgement, not
+affiliation or endorsement.
 
 ## License and affiliation
 
