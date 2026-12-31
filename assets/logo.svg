@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" role="img" aria-labelledby="title desc">
+  <title id="title">rocdiff</title>
+  <desc id="desc">An original open crate containing connected graph nodes.</desc>
+  <rect x="8" y="8" width="624" height="204" rx="28" fill="#102a43"/>
+  <g fill="none" stroke="#f0b429" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M70 82 L150 48 L230 82 L230 160 L150 192 L70 160 Z"/>
+    <path d="M70 82 L150 114 L230 82"/>
+    <path d="M150 114 L150 192"/>
+    <path d="M70 82 L38 52 L118 20 L198 52 L230 82"/>
+  </g>
+  <g stroke="#9fb3c8" stroke-width="5" stroke-linecap="round">
+    <path d="M112 132 L150 104 L190 132"/>
+    <path d="M150 104 L150 158"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="112" cy="132" r="11"/>
+    <circle cx="150" cy="104" r="11"/>
+    <circle cx="190" cy="132" r="11"/>
+    <circle cx="150" cy="158" r="11"/>
+  </g>
+  <text x="275" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="64" font-weight="700" fill="#ffffff">rocdiff</text>
+  <text x="278" y="154" font-family="system-ui, sans-serif" font-size="24" fill="#bcccdc">semantic RO-Crate diffs</text>
+</svg>
